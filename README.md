@@ -36,10 +36,10 @@ the repository.
 - [x] `Systems_of_Equations/`
   - [x] `cramers_rule.py`
   - [x] `gaussian_elimination.py`
-- [ ] `Complex_Numbers/`
-  - [ ] `complex_operations.py`
-  - [ ] `polar_form.py`
-  - [ ] `de_moivre_theorem.py`
+- [x] `Complex_Numbers/`
+  - [x] `complex_operations.py`
+  - [x] `polar_form.py`
+  - [x] `de_moivre_theorem.py`
 - [ ] `Abstract_Algebra_Intro/`
   - [ ] `group_axioms.tex`
   - [ ] `ring_field_comparison.tex`
@@ -113,12 +113,12 @@ the repository.
   - [x] `extended_euclidean_algorithm.py`
   - [x] `miller_rabin_primality.py`
   - [x] `legendre_symbol.py`
-  - [ ] `Modulo_Arithmatic/`
-    - [ ] `modular_exponentiation.py`
-    - [ ] `chinese_remainder_theorem.py`
-    - [ ] `fermat_little_theorem.py`
+  - [x] `Modulo_Arithmatic/`
+    - [x] `modular_exponentiation.py`
+    - [x] `chinese_remainder_theorem.py`
+    - [x] `fermat_little_theorem.py`
     - [ ] `euclids_algorithm.py`
-    - [ ] `eulers_totient_function.py`
+    - [x] `eulers_totient_function.py`
   - [ ] `Sequences_and_Series/`
     - [ ] `arithmetic_sequence.py`
     - [ ] `geometric_sequence.py`
@@ -378,10 +378,10 @@ the repository.
 
 ## Information Theory
 
-- [ ] `Entropy_and_Metrics/`
-  - [ ] `shannon_entropy.py`
-  - [ ] `kl_divergence.py`
-  - [ ] `hamming_distance.py`
+- [x] `Entropy_and_Metrics/`
+  - [x] `shannon_entropy.py`
+  - [x] `kl_divergence.py`
+  - [x] `hamming_distance.py`
 
 ---
 
