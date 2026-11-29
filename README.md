@@ -26,10 +26,10 @@ the repository.
   - [x] `quartic_formula.py`
   - [x] `factor_theorem.py`
   - [x] `remainnder_theorem.py`
-  - [ ] `horner_scheme.py`
-  - [ ] `rational_root_theorem.py`
-  - [ ] `vieta_formulas.py`
-  - [ ] `descartes_rule_of_signs.py`
+  - [x] `horner_scheme.py`
+  - [x] `rational_root_theorem.py`
+  - [x] `vieta_formulas.py`
+  - [x] `descartes_rule_of_signs.py`
 - [x] `Linear_Equations/`
   - [x] `linear_eqn.py`
   - [x] `matrix_method_solver.py` (in `Math/Algebra/Linear_Algebra_Basics/`)
@@ -100,9 +100,9 @@ the repository.
   - [x] `binomial_theorem_general_term.py`
   - [x] `trinomial_theorem.py`
   - [x] `trinomial_theorem_general_term.py`
-  - [ ] `derangements.py`
-  - [ ] `stirling_numbers.py`
-  - [ ] `catalan_numbers.py`
+  - [x] `derangements.py`
+  - [x] `stirling_numbers.py`
+  - [x] `catalan_numbers.py`
   - [ ] `pigeonhole_principle.tex`
 - [ ] `Number_Theory/`
   - [x] `gcd.py`
@@ -110,9 +110,9 @@ the repository.
   - [x] `partitions.py`
   - [x] `partitions_approximation.py`
   - [x] `prime_factorisation.py`
-  - [ ] `extended_euclidean_algorithm.py`
-  - [ ] `miller_rabin_primality.py`
-  - [ ] `legendre_symbol.py`
+  - [x] `extended_euclidean_algorithm.py`
+  - [x] `miller_rabin_primality.py`
+  - [x] `legendre_symbol.py`
   - [ ] `Modulo_Arithmatic/`
     - [ ] `modular_exponentiation.py`
     - [ ] `chinese_remainder_theorem.py`
@@ -258,9 +258,9 @@ the repository.
     - [x] `Nilakanths_algo.py`
     - [x] `S_Ramanujan_algo.py`
     - [x] `William_Shanks.py`
-- [ ] `Root_Finding/`
-  - [ ] `bisection_method.py`
-  - [ ] `newton_raphson.py`
+- [x] `Root_Finding/`
+  - [x] `bisection_method.py`
+  - [x] `newton_raphson.py`
 - [ ] `Interpolation_and_Approximation/`
   - [ ] `lagrange_interpolation.py`
   - [ ] `newton_divided_difference.py`
@@ -269,9 +269,9 @@ the repository.
   - [x] `jacobi_iteration.py`
   - [x] `gauss_seidel.py`
   - [x] `power_iteration_eigenvalues.py`
-- [ ] `Integration/`
-  - [ ] `trapezoidal_rule.py`
-  - [ ] `simpson_rule.py`
+- [x] `Integration/`
+  - [x] `trapezoidal_rule.py`
+  - [x] `simpson_rule.py`
 - [ ] `Optimisation/`
   - [ ] `gradient_descent.py`
   - [ ] `extrema_finder.py`
@@ -295,11 +295,11 @@ the repository.
 
 ## Probability and Statistics
 
-- [ ] `Probability_Axioms/`
-  - [ ] `addition_rule.py`
-  - [ ] `conditional_probability.py`
-  - [ ] `bayes_theorem.py`
-  - [ ] `total_probability.py`
+- [x] `Probability_Axioms/`
+  - [x] `addition_rule.py`
+  - [x] `conditional_probability.py`
+  - [x] `bayes_theorem.py`
+  - [x] `total_probability.py`
 - [ ] `Distributions/`
   - [ ] `binomial_distribution.py`
   - [ ] `normal_distribution.py`
@@ -312,8 +312,8 @@ the repository.
   - [x] `mean.py`
   - [x] `median.py`
   - [x] `mode.py`
-  - [ ] `variance_std_dev.py`
-  - [ ] `five_number_summary.py`
+  - [x] `variance_std_dev.py`
+  - [x] `five_number_summary.py`
 - [ ] `Inferential_Statistics/`
   - [ ] `z_score_confidence_intervals.py`
   - [ ] `t_test_one_sample.py`
