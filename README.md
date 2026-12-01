@@ -119,12 +119,12 @@ the repository.
     - [x] `fermat_little_theorem.py`
     - [ ] `euclids_algorithm.py`
     - [x] `eulers_totient_function.py`
-  - [ ] `Sequences_and_Series/`
-    - [ ] `arithmetic_sequence.py`
-    - [ ] `geometric_sequence.py`
-    - [ ] `arithmetic_series.py`
-    - [ ] `geometric_series.py`
-    - [ ] `fibonacci_sequence.py`
+  - [x] `Sequences_and_Series/`
+    - [x] `arithmetic_sequence.py`
+    - [x] `geometric_sequence.py`
+    - [x] `arithmetic_series.py`
+    - [x] `geometric_series.py`
+    - [x] `fibonacci_sequence.py`
   - [ ] `Inequalities/`
     - [ ] `linear_inequalities.py`
     - [ ] `quadratic_inequalities.py`
@@ -319,10 +319,10 @@ the repository.
   - [ ] `t_test_one_sample.py`
   - [ ] `chi_square_test.py`
   - [ ] `anova_one_way.py`
-- [ ] `Regression_and_Correlation/`
-  - [ ] `linear_regression.py`
-  - [ ] `pearson_correlation.py`
-  - [ ] `spearman_rank.py`
+- [x] `Regression_and_Correlation/`
+  - [x] `linear_regression.py`
+  - [x] `pearson_correlation.py`
+  - [x] `spearman_rank.py`
 
 ---
 
