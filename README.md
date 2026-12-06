@@ -71,11 +71,11 @@ the repository.
   - [ ] `partial_fractions.py`
   - [ ] `improper_integrals.py`
   - [ ] `integration_by_parts.tex`
-- [ ] `Differential_Equations/`
-  - [ ] `first_order_ode.py`
-  - [ ] `euler_method.py`
-  - [ ] `runge_kutta_4th_order.py`
-  - [ ] `second_order_homogeneous.py`
+- [x] `Differential_Equations/`
+  - [x] `first_order_ode.py`
+  - [x] `euler_method.py`
+  - [x] `runge_kutta_4th_order.py`
+  - [x] `second_order_homogeneous.py`
 - [ ] `Multivariable_Calculus/`
   - [ ] `partial_derivatives.py`
   - [ ] `gradient_vector.py`
@@ -261,10 +261,10 @@ the repository.
 - [x] `Root_Finding/`
   - [x] `bisection_method.py`
   - [x] `newton_raphson.py`
-- [ ] `Interpolation_and_Approximation/`
-  - [ ] `lagrange_interpolation.py`
-  - [ ] `newton_divided_difference.py`
-  - [ ] `cubic_spline.py`
+- [x] `Interpolation_and_Approximation/`
+  - [x] `lagrange_interpolation.py`
+  - [x] `newton_divided_difference.py`
+  - [x] `cubic_spline.py`
 - [x] `Matrix_Methods/`
   - [x] `jacobi_iteration.py`
   - [x] `gauss_seidel.py`
