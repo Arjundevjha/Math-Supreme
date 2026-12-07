@@ -8,7 +8,7 @@ from Math.Algebra.Polynomials.polynomial import (
 from Math.Calculus.Applications_of_Derivatives.curve_sketching import (
     critical_points,
 )
-from Math.Calculus.Differentiation.simple_diffrentiation_function import (
+from Math.Calculus.Differentiation.simple_differentiation import (
     differentiate_polynomial,
 )
 

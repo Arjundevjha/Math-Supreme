@@ -5,7 +5,7 @@ from Math.Calculus.Differentiation.chain_rule import chain_rule_derivative
 from Math.Calculus.Differentiation.product_rule import product_rule_derivative
 from Math.Calculus.Differentiation.quotient_rule import quotient_rule_derivative
 from Math.Calculus.Differentiation.second_derivatives import second_derivative
-from Math.Calculus.Differentiation.simple_diffrentiation_function import (
+from Math.Calculus.Differentiation.simple_differentiation import (
     differentiate_polynomial,
 )
 from Math.Calculus.Differentiation.utils import (

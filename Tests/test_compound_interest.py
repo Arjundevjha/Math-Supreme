@@ -1,5 +1,5 @@
 import pytest
-from Math.Applied_Math.Finance.Compund_intrest import compound_interest
+from Math.Applied_Math.Finance.compound_interest import compound_interest
 
 
 def test_compound_interest_regular_intervals():

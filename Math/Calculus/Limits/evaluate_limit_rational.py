@@ -6,7 +6,7 @@ from Math.Algebra.Polynomials.polynomial import (
     trim_polynomial,
     validate_polynomial,
 )
-from Math.Calculus.Differentiation.simple_diffrentiation_function import (
+from Math.Calculus.Differentiation.simple_differentiation import (
     differentiate_polynomial,
 )
 

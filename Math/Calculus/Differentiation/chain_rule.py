@@ -7,7 +7,7 @@ from Math.Algebra.Polynomials.polynomial import (
     trim_polynomial,
     validate_polynomial,
 )
-from .simple_diffrentiation_function import differentiate_polynomial
+from .simple_differentiation import differentiate_polynomial
 
 
 def chain_rule_derivative(

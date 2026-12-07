@@ -3,7 +3,7 @@
 from Math.Discrete_Math.Number_Theory.miller_rabin_primality import (
     is_probable_prime,
 )
-from Math.Discrete_Math.Number_Theory.Modulo_Arithmatic.modular_exponentiation import (
+from Math.Discrete_Math.Number_Theory.Modulo_Arithmetic.modular_exponentiation import (
     _validate_int_bound,
     modular_exponentiation,
 )

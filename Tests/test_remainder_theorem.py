@@ -1,6 +1,6 @@
 import unittest
 
-from Math.Algebra.Polynomials.remainnder_theorem import remainder_theorem
+from Math.Algebra.Polynomials.remainder_theorem import remainder_theorem
 
 
 class TestRemainderTheorem(unittest.TestCase):

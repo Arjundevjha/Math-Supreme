@@ -8,7 +8,7 @@ from Math.Algebra.Polynomials.polynomial import (
     validate_polynomial,
 )
 from Math.Calculus.Differentiation.second_derivatives import second_derivative
-from Math.Calculus.Differentiation.simple_diffrentiation_function import (
+from Math.Calculus.Differentiation.simple_differentiation import (
     differentiate_polynomial,
 )
 from Math.Numerical_Methods.Functions.nth_root.nth_root import nth_root

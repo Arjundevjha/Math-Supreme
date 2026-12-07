@@ -6,7 +6,7 @@ from Math.Algebra.Polynomials.polynomial import (
     multiply_polynomials,
     validate_polynomial,
 )
-from .simple_diffrentiation_function import differentiate_polynomial
+from .simple_differentiation import differentiate_polynomial
 
 
 def product_rule_derivative(

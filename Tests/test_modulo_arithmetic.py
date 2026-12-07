@@ -1,17 +1,17 @@
 """Unit tests for Modulo Arithmetic modules."""
 import pytest
 
-from Math.Discrete_Math.Number_Theory.Modulo_Arithmatic.chinese_remainder_theorem import (
+from Math.Discrete_Math.Number_Theory.Modulo_Arithmetic.chinese_remainder_theorem import (
     chinese_remainder_theorem,
 )
-from Math.Discrete_Math.Number_Theory.Modulo_Arithmatic.eulers_totient_function import (
+from Math.Discrete_Math.Number_Theory.Modulo_Arithmetic.eulers_totient_function import (
     euler_totient,
 )
-from Math.Discrete_Math.Number_Theory.Modulo_Arithmatic.fermat_little_theorem import (
+from Math.Discrete_Math.Number_Theory.Modulo_Arithmetic.fermat_little_theorem import (
     fermat_modular_inverse,
     fermat_primality_check,
 )
-from Math.Discrete_Math.Number_Theory.Modulo_Arithmatic.modular_exponentiation import (
+from Math.Discrete_Math.Number_Theory.Modulo_Arithmetic.modular_exponentiation import (
     modular_exponentiation,
 )
 
