@@ -25,7 +25,7 @@ the repository.
   - [x] `cubic_formula.py`
   - [x] `quartic_formula.py`
   - [x] `factor_theorem.py`
-  - [x] `remainnder_theorem.py`
+  - [x] `remainder_theorem.py`
   - [x] `horner_scheme.py`
   - [x] `rational_root_theorem.py`
   - [x] `vieta_formulas.py`
@@ -52,7 +52,7 @@ the repository.
   - [x] `evaluate_limit_rational.py`
   - [x] `limit_infinity_cases.py`
 - [x] `Differentiation/`
-  - [x] `simple_diffrentiation_function.py`
+  - [x] `simple_differentiation.py`
   - [x] `product_rule.py`
   - [x] `chain_rule.py`
   - [x] `quotient_rule.py`
@@ -113,7 +113,7 @@ the repository.
   - [x] `extended_euclidean_algorithm.py`
   - [x] `miller_rabin_primality.py`
   - [x] `legendre_symbol.py`
-  - [x] `Modulo_Arithmatic/`
+  - [x] `Modulo_Arithmetic/`
     - [x] `modular_exponentiation.py`
     - [x] `chinese_remainder_theorem.py`
     - [x] `fermat_little_theorem.py`
@@ -155,7 +155,7 @@ the repository.
 - [x] `Euclidean_Geometry/`
   - [x] `Area/`
     - [x] `circle.py`
-    - [x] `heron's_area_of_triangle_formula.py`
+    - [x] `herons_area_of_triangle.py`
     - [x] `polygon_of_n_sides.py`
     - [x] `rectangle.py`
     - [x] `square.py`
@@ -343,8 +343,8 @@ the repository.
   - [x] `huffman_coding.py`
   - [x] `fast_fourier_transform_fft.py`
 - [x] `Finance/`
-  - [x] `Simple_Intrest.py`
-  - [x] `Compund_intrest.py`
+  - [x] `simple_interest.py`
+  - [x] `compound_interest.py`
   - [x] `annuities.py`
   - [x] `black_scholes_option_pricing.py`
   - [x] `mortgage_calculator.py`

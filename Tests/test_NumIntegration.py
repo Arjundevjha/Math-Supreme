@@ -1,6 +1,6 @@
 import pytest
 
-from Math.Calculus.Differentiation.simple_diffrentiation_function import (
+from Math.Calculus.Differentiation.simple_differentiation import (
     differentiate_polynomial,
 )
 from Math.Calculus.Integration.NumIntegration import (

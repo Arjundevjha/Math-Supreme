@@ -1,10 +1,9 @@
-import importlib
 import unittest
 import pytest
 
-# Dynamic import due to apostrophe in filename
-herons_module = importlib.import_module("Math.Geometry.Euclidean_Geometry.Area.heron's_area_of_triangle_formula")
-herons_area_of_triangle = herons_module.herons_area_of_triangle
+from Math.Geometry.Euclidean_Geometry.Area.herons_area_of_triangle import (
+    herons_area_of_triangle,
+)
 
 
 class TestHeronsAreaSecurity(unittest.TestCase):

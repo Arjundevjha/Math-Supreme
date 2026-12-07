@@ -6,7 +6,7 @@ from Math.Discrete_Math.Number_Theory.extended_euclidean_algorithm import (
     extended_gcd,
     modular_inverse,
 )
-from Math.Discrete_Math.Number_Theory.Modulo_Arithmatic.modular_exponentiation import (
+from Math.Discrete_Math.Number_Theory.Modulo_Arithmetic.modular_exponentiation import (
     _validate_int_bound,
 )
 

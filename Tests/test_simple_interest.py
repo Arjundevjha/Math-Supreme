@@ -1,5 +1,5 @@
 import pytest
-from Math.Applied_Math.Finance.Simple_Intrest import simple_interest
+from Math.Applied_Math.Finance.simple_interest import simple_interest
 
 
 def test_simple_interest_basic():

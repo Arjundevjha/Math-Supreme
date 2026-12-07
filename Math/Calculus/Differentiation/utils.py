@@ -2,7 +2,7 @@
 from typing import List, Sequence, Union
 
 from Math.Algebra.Polynomials.polynomial import format_polynomial
-from .simple_diffrentiation_function import differentiate_polynomial
+from .simple_differentiation import differentiate_polynomial
 
 
 def compute_polynomial_derivative(
