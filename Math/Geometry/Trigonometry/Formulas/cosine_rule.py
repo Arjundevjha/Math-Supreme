@@ -3,12 +3,7 @@
 from typing import Union
 
 from Math.Geometry.Trigonometry.taylor_series import cosine_taylor
-from Math.utils.math_utils import PI
-
-# Optimization: Hoist positive and negative float infinity constants to module scope
-# to avoid repeated string float parsing and tuple allocations on every validation check.
-POS_INF = float("inf")
-NEG_INF = float("-inf")
+from Math.utils.math_utils import NEG_INF, PI, POS_INF
 
 
 def sqrt_newton(x: Union[int, float], precision: float = 0.000001) -> float:

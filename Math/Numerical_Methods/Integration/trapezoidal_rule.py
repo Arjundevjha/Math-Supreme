@@ -3,9 +3,9 @@
 # pylint: disable=duplicate-code
 from typing import Callable, Sequence, Union
 
+from Math.utils.math_utils import NEG_INF, POS_INF
+
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 MAX_SUBINTERVALS = 1000000
 
 

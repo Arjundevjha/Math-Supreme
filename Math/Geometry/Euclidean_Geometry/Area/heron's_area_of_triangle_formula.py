@@ -2,10 +2,7 @@
 # pylint: disable=invalid-name,comparison-with-itself
 from typing import Union
 
-# Optimization: Hoist positive and negative float infinity constants to module scope
-# to avoid repeated float parsing and tuple allocations on every function call.
-POS_INF = float("inf")
-NEG_INF = float("-inf")
+from Math.utils.math_utils import NEG_INF, POS_INF
 
 
 def herons_area_of_triangle(

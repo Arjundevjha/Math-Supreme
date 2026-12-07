@@ -2,10 +2,10 @@
 """Basic arithmetic, conjugate, and modulus for complex numbers."""
 from typing import Tuple, Union
 
+from Math.utils.math_utils import NEG_INF, POS_INF
+
 Number = Union[int, float]
 ComplexTuple = Tuple[float, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 
 
 def validate_real(value: Number, name: str = "value") -> float:

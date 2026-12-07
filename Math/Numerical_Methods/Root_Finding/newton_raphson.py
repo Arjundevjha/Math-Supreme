@@ -3,9 +3,9 @@
 # pylint: disable=duplicate-code,too-many-arguments,too-many-positional-arguments
 from typing import Callable, Optional, Union
 
+from Math.utils.math_utils import NEG_INF, POS_INF
+
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 MAX_ITER_LIMIT = 100000
 
 

@@ -6,10 +6,9 @@ from Math.Algebra.Polynomials.polynomial import (
     trim_polynomial,
     validate_polynomial,
 )
+from Math.utils.math_utils import NEG_INF, POS_INF
 
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 
 
 def _validate_scalar(x: Number, name: str = "x") -> float:

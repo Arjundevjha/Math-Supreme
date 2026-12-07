@@ -5,10 +5,9 @@ from typing import Callable, Tuple, Union
 from Math.Numerical_Methods.Constants.Eulers_number import (
     compute_eulers_number,
 )
+from Math.utils.math_utils import NEG_INF, POS_INF
 
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 MAX_STEPS = 100000
 MAX_EXPONENT = 700.0
 E_CONST = float(compute_eulers_number(30, 20))
