@@ -1,0 +1,17 @@
+site_name: Math-Supreme
+site_description: Pure-Python library of mathematical operations
+repo_url: https://github.com/Arjundevjha/Math-Supreme
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+
+nav:
+  - Home: index.md
+  - API Reference: api.md
