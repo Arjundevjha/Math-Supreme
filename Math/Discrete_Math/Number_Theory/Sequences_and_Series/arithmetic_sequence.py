@@ -2,9 +2,9 @@
 """Arithmetic sequence term calculation and generation."""
 from typing import List, Union
 
+from Math.utils.math_utils import NEG_INF, POS_INF
+
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 MAX_INDEX = 10**9
 MAX_SEQ_COUNT = 100000
 

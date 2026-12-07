@@ -3,10 +3,9 @@
 from typing import List, Sequence, Tuple, Union
 
 from Math.Probability_and_Statistics.Descriptive_Statistics.mean import mean
+from Math.utils.math_utils import NEG_INF, POS_INF
 
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 MAX_DATA_LEN = 1000000
 
 

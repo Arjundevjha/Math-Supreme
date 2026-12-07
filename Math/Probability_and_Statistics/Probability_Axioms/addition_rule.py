@@ -2,9 +2,9 @@
 """Addition rule and mutually exclusive union in probability theory."""
 from typing import Sequence, Union
 
+from Math.utils.math_utils import NEG_INF, POS_INF
+
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 MAX_EVENTS = 100000
 
 

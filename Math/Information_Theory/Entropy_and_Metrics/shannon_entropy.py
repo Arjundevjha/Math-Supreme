@@ -6,10 +6,9 @@ from Math.Probability_and_Statistics.Probability_Axioms.addition_rule import (
     MAX_EVENTS,
     validate_probability,
 )
+from Math.utils.math_utils import NEG_INF, POS_INF
 
 Number = Union[int, float]
-POS_INF = float("inf")
-NEG_INF = float("-inf")
 LN_2 = 0.6931471805599453
 
 
