@@ -3,12 +3,17 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
-
 .coverage
 
-# Packaging artifacts
+# Packaging & build artifacts
 Math_Supreme.egg-info/
-.pytest_cache/
+build/
+dist/
+site/
+
+# Virtual environments & local tooling
+.venv/
+.freebuff/
 
 # Graphify knowledge graph artifacts
 graphify-out/
