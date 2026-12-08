@@ -300,14 +300,14 @@ the repository.
   - [x] `conditional_probability.py`
   - [x] `bayes_theorem.py`
   - [x] `total_probability.py`
-- [ ] `Distributions/`
-  - [ ] `binomial_distribution.py`
-  - [ ] `normal_distribution.py`
-  - [ ] `poisson_distribution.py`
-  - [ ] `exponential_distribution.py`
-  - [ ] `uniform_distribution.py`
-  - [ ] `geometric_distribution.py`
-  - [ ] `central_limit_theorem.py`
+- [x] `Distributions/`
+  - [x] `binomial_distribution.py`
+  - [x] `normal_distribution.py`
+  - [x] `poisson_distribution.py`
+  - [x] `exponential_distribution.py`
+  - [x] `uniform_distribution.py`
+  - [x] `geometric_distribution.py`
+  - [x] `central_limit_theorem.py`
 - [x] `Descriptive_Statistics/`
   - [x] `mean.py`
   - [x] `median.py`
