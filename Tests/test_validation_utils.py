@@ -4,6 +4,7 @@ import pytest
 from Math.utils.math_utils import (
     NEG_INF,
     POS_INF,
+    evaluate_real_callable,
     is_finite_number,
     validate_integer,
     validate_numeric_sequence,
@@ -89,3 +90,12 @@ def test_validate_numeric_sequence():
         validate_numeric_sequence([1, True], name="seq")
     with pytest.raises(ValueError):
         validate_numeric_sequence([1, POS_INF], name="seq")
+
+
+def test_evaluate_real_callable():
+    """evaluate_real_callable validates finite returns and catches overflow."""
+    assert evaluate_real_callable(lambda x: x * 2, 3) == 6.0
+    with pytest.raises(ValueError):
+        evaluate_real_callable(lambda x: x, POS_INF)
+    with pytest.raises(ValueError):
+        evaluate_real_callable(lambda x: x ** 2, 1e200)

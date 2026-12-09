@@ -77,16 +77,16 @@ the repository.
   - [x] `runge_kutta_4th_order.py`
   - [x] `second_order_homogeneous.py`
 - [ ] `Multivariable_Calculus/`
-  - [ ] `partial_derivatives.py`
-  - [ ] `gradient_vector.py`
-  - [ ] `directional_derivative.py`
-  - [ ] `divergence_and_curl.py`
-  - [ ] `double_integral_eval.py`
-  - [ ] `lagrange_multipliers.py`
+  - [x] `partial_derivatives.py`
+  - [x] `gradient_vector.py`
+  - [x] `directional_derivative.py`
+  - [x] `divergence_and_curl.py`
+  - [x] `double_integral_eval.py`
+  - [x] `lagrange_multipliers.py`
   - [ ] `jacobian.tex`
-- [ ] `Series_Expansion/`
-  - [ ] `maclaurin_series.py`
-  - [ ] `fourier_series.py`
+- [x] `Series_Expansion/`
+  - [x] `maclaurin_series.py`
+  - [x] `fourier_series.py`
 
 ---
 
@@ -136,14 +136,14 @@ the repository.
 - [ ] `Logic/`
   - [ ] `truth_table_generator.py`
   - [ ] `logical_equivalence_checker.py`
-- [ ] `Graph_Theory/`
-  - [ ] `adjacency_matrix.py`
-  - [ ] `bfs_dfs.py`
-  - [ ] `shortest_path_dijkstra.py`
-  - [ ] `kruskal_mst.py`
-  - [ ] `topological_sort.py`
-  - [ ] `graph_coloring.py`
-  - [ ] `eulerian_hamiltonian_paths.py`
+- [x] `Graph_Theory/`
+  - [x] `adjacency_matrix.py`
+  - [x] `bfs_dfs.py`
+  - [x] `shortest_path_dijkstra.py`
+  - [x] `kruskal_mst.py`
+  - [x] `topological_sort.py`
+  - [x] `graph_coloring.py`
+  - [x] `eulerian_hamiltonian_paths.py`
 - [ ] `Cryptography_Basics/`
   - [ ] `rsa_encryption.py`
   - [ ] `diffie_hellman.py`
@@ -272,14 +272,14 @@ the repository.
 - [x] `Integration/`
   - [x] `trapezoidal_rule.py`
   - [x] `simpson_rule.py`
-- [ ] `Optimisation/`
-  - [ ] `gradient_descent.py`
-  - [ ] `extrema_finder.py`
-- [ ] `Special_Functions/`
-  - [ ] `gamma_function.py`
-  - [ ] `beta_function.py`
-  - [ ] `error_function_erf.py`
-  - [ ] `lambert_w.py`
+- [x] `Optimisation/`
+  - [x] `gradient_descent.py`
+  - [x] `extrema_finder.py`
+- [x] `Special_Functions/`
+  - [x] `gamma_function.py`
+  - [x] `beta_function.py`
+  - [x] `error_function_erf.py`
+  - [x] `lambert_w.py`
 - [ ] `Functions/`
   - [x] `Factorial/`
     - [x] `factorial.py`
@@ -300,25 +300,25 @@ the repository.
   - [x] `conditional_probability.py`
   - [x] `bayes_theorem.py`
   - [x] `total_probability.py`
-- [ ] `Distributions/`
-  - [ ] `binomial_distribution.py`
-  - [ ] `normal_distribution.py`
-  - [ ] `poisson_distribution.py`
-  - [ ] `exponential_distribution.py`
-  - [ ] `uniform_distribution.py`
-  - [ ] `geometric_distribution.py`
-  - [ ] `central_limit_theorem.py`
+- [x] `Distributions/`
+  - [x] `binomial_distribution.py`
+  - [x] `normal_distribution.py`
+  - [x] `poisson_distribution.py`
+  - [x] `exponential_distribution.py`
+  - [x] `uniform_distribution.py`
+  - [x] `geometric_distribution.py`
+  - [x] `central_limit_theorem.py`
 - [x] `Descriptive_Statistics/`
   - [x] `mean.py`
   - [x] `median.py`
   - [x] `mode.py`
   - [x] `variance_std_dev.py`
   - [x] `five_number_summary.py`
-- [ ] `Inferential_Statistics/`
-  - [ ] `z_score_confidence_intervals.py`
-  - [ ] `t_test_one_sample.py`
-  - [ ] `chi_square_test.py`
-  - [ ] `anova_one_way.py`
+- [x] `Inferential_Statistics/`
+  - [x] `z_score_confidence_intervals.py`
+  - [x] `t_test_one_sample.py`
+  - [x] `chi_square_test.py`
+  - [x] `anova_one_way.py`
 - [x] `Regression_and_Correlation/`
   - [x] `linear_regression.py`
   - [x] `pearson_correlation.py`
@@ -370,9 +370,9 @@ the repository.
 
 ## Optimization and Operations Research
 
-- [ ] `Linear_Programming/`
-  - [ ] `simplex_algorithm.py`
-  - [ ] `transportation_problem.py`
+- [x] `Linear_Programming/`
+  - [x] `simplex_algorithm.py`
+  - [x] `transportation_problem.py`
 
 ---
 
