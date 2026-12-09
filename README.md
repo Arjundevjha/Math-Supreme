@@ -275,11 +275,11 @@ the repository.
 - [ ] `Optimisation/`
   - [ ] `gradient_descent.py`
   - [ ] `extrema_finder.py`
-- [ ] `Special_Functions/`
-  - [ ] `gamma_function.py`
-  - [ ] `beta_function.py`
-  - [ ] `error_function_erf.py`
-  - [ ] `lambert_w.py`
+- [x] `Special_Functions/`
+  - [x] `gamma_function.py`
+  - [x] `beta_function.py`
+  - [x] `error_function_erf.py`
+  - [x] `lambert_w.py`
 - [ ] `Functions/`
   - [x] `Factorial/`
     - [x] `factorial.py`
