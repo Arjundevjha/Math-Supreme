@@ -1,6 +1,6 @@
 """Mathematical utilities and shared constants."""
 from decimal import Decimal
-from typing import List, Optional, Union
+from typing import Any, Callable, List, Optional, Union
 
 # Mathematical constants
 PI = 3.14159265358979323846
@@ -116,6 +116,29 @@ def validate_numeric_sequence(
     for idx, item in enumerate(values):
         validated.append(validate_real_number(item, name=f"{name}[{idx}]"))
     return validated
+
+
+def evaluate_real_callable(
+    func: Callable[[Any], object],
+    arg: object,
+    name: str = "func(x)",
+) -> float:
+    """
+    Evaluate ``func(arg)`` and validate a finite real numeric result.
+
+    Parameters:
+    func (Callable[[Any], object]): Callable accepting ``arg``.
+    arg (object): Argument passed to ``func``.
+    name (str): Label for error messages (default: 'func(x)').
+
+    Returns:
+    float: Validated finite floating-point return value.
+    """
+    try:
+        raw = func(arg)
+    except OverflowError as exc:
+        raise ValueError(f"{name} overflowed float range.") from exc
+    return float(validate_real_number(raw, name=name))
 
 
 def _product_tree(start: int, end: int) -> int:

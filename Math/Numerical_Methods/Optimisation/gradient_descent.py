@@ -7,6 +7,7 @@ from Math.Linear_Algebra.Vectors.magnitude import (
     vector_magnitude,
 )
 from Math.utils.math_utils import (
+    evaluate_real_callable,
     is_finite_number,
     validate_integer,
     validate_real_number,
@@ -35,13 +36,7 @@ def _eval_objective(
     func: Callable[[Sequence[float]], Number], point: List[float]
 ) -> float:
     """Evaluate scalar objective function and validate finite output."""
-    try:
-        raw = func(point)
-    except OverflowError as exc:
-        raise ValueError(
-            "Objective evaluation overflowed float range."
-        ) from exc
-    return float(validate_real_number(raw, name="func(point)"))
+    return evaluate_real_callable(func, point, name="func(point)")
 
 
 def _resolve_gradient(
