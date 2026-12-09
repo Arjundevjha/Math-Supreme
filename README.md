@@ -136,14 +136,14 @@ the repository.
 - [ ] `Logic/`
   - [ ] `truth_table_generator.py`
   - [ ] `logical_equivalence_checker.py`
-- [ ] `Graph_Theory/`
-  - [ ] `adjacency_matrix.py`
-  - [ ] `bfs_dfs.py`
-  - [ ] `shortest_path_dijkstra.py`
-  - [ ] `kruskal_mst.py`
-  - [ ] `topological_sort.py`
-  - [ ] `graph_coloring.py`
-  - [ ] `eulerian_hamiltonian_paths.py`
+- [x] `Graph_Theory/`
+  - [x] `adjacency_matrix.py`
+  - [x] `bfs_dfs.py`
+  - [x] `shortest_path_dijkstra.py`
+  - [x] `kruskal_mst.py`
+  - [x] `topological_sort.py`
+  - [x] `graph_coloring.py`
+  - [x] `eulerian_hamiltonian_paths.py`
 - [ ] `Cryptography_Basics/`
   - [ ] `rsa_encryption.py`
   - [ ] `diffie_hellman.py`
