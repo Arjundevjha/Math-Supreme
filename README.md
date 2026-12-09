@@ -272,9 +272,9 @@ the repository.
 - [x] `Integration/`
   - [x] `trapezoidal_rule.py`
   - [x] `simpson_rule.py`
-- [ ] `Optimisation/`
-  - [ ] `gradient_descent.py`
-  - [ ] `extrema_finder.py`
+- [x] `Optimisation/`
+  - [x] `gradient_descent.py`
+  - [x] `extrema_finder.py`
 - [x] `Special_Functions/`
   - [x] `gamma_function.py`
   - [x] `beta_function.py`
@@ -370,9 +370,9 @@ the repository.
 
 ## Optimization and Operations Research
 
-- [ ] `Linear_Programming/`
-  - [ ] `simplex_algorithm.py`
-  - [ ] `transportation_problem.py`
+- [x] `Linear_Programming/`
+  - [x] `simplex_algorithm.py`
+  - [x] `transportation_problem.py`
 
 ---
 
