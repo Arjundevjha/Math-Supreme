@@ -12,6 +12,7 @@ __all__ = [
     "Information_Theory",
     "Linear_Algebra",
     "Numerical_Methods",
+    "Optimization_and_Operations_Research",
     "Probability_and_Statistics",
     "utils",
 ]
