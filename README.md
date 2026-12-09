@@ -314,11 +314,11 @@ the repository.
   - [x] `mode.py`
   - [x] `variance_std_dev.py`
   - [x] `five_number_summary.py`
-- [ ] `Inferential_Statistics/`
-  - [ ] `z_score_confidence_intervals.py`
-  - [ ] `t_test_one_sample.py`
-  - [ ] `chi_square_test.py`
-  - [ ] `anova_one_way.py`
+- [x] `Inferential_Statistics/`
+  - [x] `z_score_confidence_intervals.py`
+  - [x] `t_test_one_sample.py`
+  - [x] `chi_square_test.py`
+  - [x] `anova_one_way.py`
 - [x] `Regression_and_Correlation/`
   - [x] `linear_regression.py`
   - [x] `pearson_correlation.py`
