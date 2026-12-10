@@ -117,7 +117,7 @@ the repository.
     - [x] `modular_exponentiation.py`
     - [x] `chinese_remainder_theorem.py`
     - [x] `fermat_little_theorem.py`
-    - [ ] `euclids_algorithm.py`
+    - [x] `euclids_algorithm.py`
     - [x] `eulers_totient_function.py`
   - [x] `Sequences_and_Series/`
     - [x] `arithmetic_sequence.py`
@@ -126,16 +126,16 @@ the repository.
     - [x] `geometric_series.py`
     - [x] `fibonacci_sequence.py`
   - [ ] `Inequalities/`
-    - [ ] `linear_inequalities.py`
-    - [ ] `quadratic_inequalities.py`
-    - [ ] `absolute_value_inequalities.py`
+    - [x] `linear_inequalities.py`
+    - [x] `quadratic_inequalities.py`
+    - [x] `absolute_value_inequalities.py`
     - [ ] `cauchy_schwarz_inequality.tex`
 - [ ] `Set_Theory/`
-  - [ ] `union_intersection.py`
+  - [x] `union_intersection.py`
   - [ ] `venn_diagram.tex`
-- [ ] `Logic/`
-  - [ ] `truth_table_generator.py`
-  - [ ] `logical_equivalence_checker.py`
+- [x] `Logic/`
+  - [x] `truth_table_generator.py`
+  - [x] `logical_equivalence_checker.py`
 - [x] `Graph_Theory/`
   - [x] `adjacency_matrix.py`
   - [x] `bfs_dfs.py`
@@ -144,9 +144,9 @@ the repository.
   - [x] `topological_sort.py`
   - [x] `graph_coloring.py`
   - [x] `eulerian_hamiltonian_paths.py`
-- [ ] `Cryptography_Basics/`
-  - [ ] `rsa_encryption.py`
-  - [ ] `diffie_hellman.py`
+- [x] `Cryptography_Basics/`
+  - [x] `rsa_encryption.py`
+  - [x] `diffie_hellman.py`
 
 ---
 
