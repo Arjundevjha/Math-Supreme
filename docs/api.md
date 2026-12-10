@@ -57,3 +57,25 @@
 ::: Math.Calculus.Series_Expansion
     options:
       show_root_heading: true
+
+## Discrete Math — Cryptography, Logic, Set Theory & Number Theory
+
+::: Math.Discrete_Math.Cryptography_Basics
+    options:
+      show_root_heading: true
+
+::: Math.Discrete_Math.Set_Theory
+    options:
+      show_root_heading: true
+
+::: Math.Discrete_Math.Logic
+    options:
+      show_root_heading: true
+
+::: Math.Discrete_Math.Number_Theory.Modulo_Arithmetic
+    options:
+      show_root_heading: true
+
+::: Math.Discrete_Math.Number_Theory.Inequalities
+    options:
+      show_root_heading: true
