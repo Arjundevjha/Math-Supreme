@@ -165,6 +165,14 @@ class TestDiffieHellman:
         assert summary["alice_shared"] == summary["bob_shared"]
         assert summary["shared_secret"] == summary["alice_shared"]
 
+    def test_non_primitive_root_never_yields_trivial_public_key(self) -> None:
+        for p_val, g_val in ((2089, 2), (17, 2)):
+            for _ in range(50):
+                summary = diffie_hellman_exchange(p_val, g_val)
+                assert summary["alice_public"] >= 2
+                assert summary["bob_public"] >= 2
+                assert summary["alice_shared"] == summary["bob_shared"]
+
     def test_diffie_hellman_validation_errors(self) -> None:
         with pytest.raises(ValueError):
             validate_dh_parameters(21, 5)  # composite p

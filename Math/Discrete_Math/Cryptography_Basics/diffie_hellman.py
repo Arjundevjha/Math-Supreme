@@ -117,6 +117,18 @@ def compute_shared_secret(
     return modular_exponentiation(pub_val, priv_val, p_val)
 
 
+def _generate_keypair(p_val: int, g_val: int) -> Tuple[int, int]:
+    """Generate a DH (private, public) keypair with public key >= 2."""
+    for _ in range(64):
+        priv = generate_private_key(p_val)
+        pub = compute_public_key(priv, p_val, g_val)
+        if pub >= 2:
+            return priv, pub
+    raise ValueError(
+        "Failed to generate a non-trivial public key (>= 2) for (p, g)."
+    )
+
+
 def diffie_hellman_exchange(
     p: int,
     g: int,
@@ -140,22 +152,22 @@ def diffie_hellman_exchange(
     2
     """
     p_val, g_val = validate_dh_parameters(p, g)
-    a_priv = (
-        generate_private_key(p_val)
-        if alice_private is None
-        else validate_integer(
+    if alice_private is None:
+        a_priv, a_pub = _generate_keypair(p_val, g_val)
+    else:
+        a_priv = validate_integer(
             alice_private, "alice_private", min_value=2, max_value=p_val - 2
         )
-    )
-    b_priv = (
-        generate_private_key(p_val)
-        if bob_private is None
-        else validate_integer(
+        a_pub = compute_public_key(a_priv, p_val, g_val)
+
+    if bob_private is None:
+        b_priv, b_pub = _generate_keypair(p_val, g_val)
+    else:
+        b_priv = validate_integer(
             bob_private, "bob_private", min_value=2, max_value=p_val - 2
         )
-    )
-    a_pub = compute_public_key(a_priv, p_val, g_val)
-    b_pub = compute_public_key(b_priv, p_val, g_val)
+        b_pub = compute_public_key(b_priv, p_val, g_val)
+
     a_shared = compute_shared_secret(b_pub, a_priv, p_val)
     b_shared = compute_shared_secret(a_pub, b_priv, p_val)
     return {
