@@ -206,15 +206,15 @@ the repository.
     - [x] `arctan.py`
   - [x] `Formulas/`
     - [x] `cosine_rule.py`
-    - [ ] `sum_to_product_formulas.py`
-    - [ ] `half_angle_formulas.py`
-  - [ ] `Hyperbolic_Functions/`
-    - [ ] `sinh_cosh.py`
-    - [ ] `tanh.py`
-    - [ ] `inverse_hyperbolic.py`
-  - [ ] `cot.py`
-  - [ ] `arccos.py`
-  - [ ] `sine_cosine_rule.py`
+    - [x] `sum_to_product_formulas.py`
+    - [x] `half_angle_formulas.py`
+  - [x] `Hyperbolic_Functions/`
+    - [x] `sinh_cosh.py`
+    - [x] `tanh.py`
+    - [x] `inverse_hyperbolic.py`
+  - [x] `cot.py`
+  - [x] `arccos.py`
+  - [x] `sine_cosine_rule.py`
   - [ ] `trig_graphs.tex`
 - [ ] `Differential_Geometry_Intro/`
   - [ ] `curvature_and_torsion.py`
