@@ -79,3 +79,17 @@
 ::: Math.Discrete_Math.Number_Theory.Inequalities
     options:
       show_root_heading: true
+
+## Geometry — Trigonometry & Hyperbolic Functions
+
+::: Math.Geometry.Trigonometry
+    options:
+      show_root_heading: true
+
+::: Math.Geometry.Trigonometry.Formulas
+    options:
+      show_root_heading: true
+
+::: Math.Geometry.Trigonometry.Hyperbolic_Functions
+    options:
+      show_root_heading: true
