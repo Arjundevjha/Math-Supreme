@@ -351,11 +351,11 @@ the repository.
   - [x] `sharpe_ratio.py`
 - [ ] `Engineering/`
   - [ ] `stress_strain_curve.tex`
-  - [ ] `basic_circuits.py`
+  - [x] `basic_circuits.py`
   - [ ] `thermal_conduction.tex`
-  - [ ] `fourier_transform_signal.py`
-  - [ ] `pid_controller_simulation.py`
-  - [ ] `control_systems_poles_zeros.py`
+  - [x] `fourier_transform_signal.py`
+  - [x] `pid_controller_simulation.py`
+  - [x] `control_systems_poles_zeros.py`
 
 ---
 

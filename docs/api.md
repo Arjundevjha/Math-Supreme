@@ -93,3 +93,9 @@
 ::: Math.Geometry.Trigonometry.Hyperbolic_Functions
     options:
       show_root_heading: true
+
+## Applied Math — Engineering
+
+::: Math.Applied_Math.Engineering
+    options:
+      show_root_heading: true
