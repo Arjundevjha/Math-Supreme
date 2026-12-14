@@ -1,3 +1,16 @@
+# Handoff Summary - Dec 15 Multivariable Calculus Jacobian LaTeX Note (`docs/roadmap-dec15-jacobian-tex`)
+
+## Executive Summary (2026-12-15)
+- **Calculus — Multivariable Calculus (`jacobian.tex`)**:
+  - Authored [`Math/Calculus/Multivariable_Calculus/jacobian.tex`](file:///Users/abc/Desktop/Projects/Math-Supreme/Math/Calculus/Multivariable_Calculus/jacobian.tex) completing the `Multivariable_Calculus/` section of [`README.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/README.md).
+  - Covers local linear approximation, formal Jacobian matrix/determinant definitions, a TikZ coordinate-transformation area-scaling figure, the multivariable chain rule, change of variables, inverse function theorem, orientation/singularity classification, full derivations for polar/cylindrical/spherical Jacobians, the Gaussian integral worked example, and finite-difference numerical stability ($h_{\mathrm{opt}} \approx \varepsilon_{\text{mach}}^{1/3}$) linked to `Math/Calculus/Multivariable_Calculus/`.
+- **Verification**:
+  - `pdflatex -interaction=nonstopmode -halt-on-error` (compiled to `/tmp` with zero binary artifacts committed): passed cleanly with 0 errors.
+  - `python3 scripts/check_no_stdlib_math.py`: 0 violations.
+  - `pytest -q`: 100% passing.
+
+---
+
 # Handoff Summary - Dec 13 Applied Math Engineering (`feat/roadmap-dec13-engineering`)
 
 ## Executive Summary (2026-12-13)
