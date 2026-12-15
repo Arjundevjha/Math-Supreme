@@ -94,6 +94,12 @@
     options:
       show_root_heading: true
 
+## Geometry — Analytic Geometry Transformations
+
+::: Math.Geometry.Analytic_Geometry.transformations
+    options:
+      show_root_heading: true
+
 ## Applied Math — Engineering
 
 ::: Math.Applied_Math.Engineering
