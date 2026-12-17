@@ -1,0 +1,244 @@
+% Group Axioms, Subgroups, Homomorphisms, and Lagrange's Theorem
+% Part of Math-Supreme: Math/Algebra/Abstract_Algebra_Intro/group_axioms.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={Group Axioms and Elementary Group Theory},
+    pdfauthor={Math-Supreme}
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title{\textbf{Group Axioms and Elementary Group Theory}}
+\author{Math-Supreme --- Abstract Algebra Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Groups formalize symmetry and invertible composition across mathematics,
+cryptography, and physics. This note introduces the four group axioms, proves
+foundational consequences (uniqueness of identity and inverses, cancellation
+laws), classifies abelian and cyclic groups, presents Cayley tables and
+non-abelian examples ($S_3$ and $\GL_n(\R)$), proves Lagrange's theorem, and
+connects group structure to modular arithmetic and cryptographic modules in
+\texttt{Math-Supreme}.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ============================================================================
+\section{The Group Axioms}
+% ============================================================================
+
+\begin{definition}[Group]
+A \textbf{group} is a pair $(G, \cdot)$ consisting of a non-empty set $G$ and a
+binary operation $\cdot : G \times G \to G$ satisfying four axioms:
+\begin{enumerate}
+    \item \textbf{Closure:} For all $a, b \in G$, $a \cdot b \in G$.
+    \item \textbf{Associativity:} For all $a, b, c \in G$,
+          $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+    \item \textbf{Identity:} There exists $e \in G$ such that
+          $e \cdot a = a \cdot e = a$ for all $a \in G$.
+    \item \textbf{Inverses:} For every $a \in G$, there exists $a^{-1} \in G$
+          such that $a \cdot a^{-1} = a^{-1} \cdot a = e$.
+\end{enumerate}
+If additionally $a \cdot b = b \cdot a$ for all $a, b \in G$, then $(G, \cdot)$
+is called an \textbf{abelian} (or commutative) group.
+\end{definition}
+
+\begin{remark}[Weaker Algebraic Structures]
+Dropping axioms yields a natural hierarchy:
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Structure & Closure & Associativity & Identity & Inverses \\
+\midrule
+Magma     & \checkmark & --         & --         & --         \\
+Semigroup & \checkmark & \checkmark & --         & --         \\
+Monoid    & \checkmark & \checkmark & \checkmark & --         \\
+Group     & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $(\Z_{\ge 0}, +)$ is a commutative monoid but not a group because
+positive integers lack additive inverses in $\Z_{\ge 0}$.
+\end{remark}
+
+% ============================================================================
+\section{Immediate Consequences of the Axioms}
+% ============================================================================
+
+\begin{proposition}[Uniqueness of Identity and Inverses]
+Let $(G, \cdot)$ be a group.
+\begin{enumerate}
+    \item The identity element $e \in G$ is unique.
+    \item Every element $a \in G$ has a unique inverse $a^{-1} \in G$.
+    \item $(a^{-1})^{-1} = a$ and $(a \cdot b)^{-1} = b^{-1} \cdot a^{-1}$ for
+          all $a, b \in G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $e$ and $e'$ are both identities, then $e = e \cdot e' = e'$.
+
+(2) If $b$ and $c$ are both inverses of $a$, then
+\[
+    b = b \cdot e = b \cdot (a \cdot c) = (b \cdot a) \cdot c = e \cdot c = c.
+\]
+
+(3) Since $a \cdot a^{-1} = a^{-1} \cdot a = e$, uniqueness of inverses gives
+$(a^{-1})^{-1} = a$. Likewise,
+\[
+    (a \cdot b) \cdot (b^{-1} \cdot a^{-1})
+    = a \cdot (b \cdot b^{-1}) \cdot a^{-1}
+    = a \cdot e \cdot a^{-1}
+    = e,
+\]
+and symmetrically $(b^{-1} \cdot a^{-1}) \cdot (a \cdot b) = e$, so
+$(a \cdot b)^{-1} = b^{-1} \cdot a^{-1}$ (the ``socks-and-shoes'' rule).
+\end{proof}
+
+\begin{proposition}[Cancellation Laws]
+In any group $(G, \cdot)$:
+\[
+    a \cdot b = a \cdot c \implies b = c
+    \qquad\text{and}\qquad
+    b \cdot a = c \cdot a \implies b = c.
+\]
+\end{proposition}
+
+\begin{proof}
+Multiply $a \cdot b = a \cdot c$ on the left by $a^{-1}$ and apply associativity:
+$b = e \cdot b = (a^{-1} \cdot a) \cdot b = a^{-1} \cdot (a \cdot b)
+   = a^{-1} \cdot (a \cdot c) = (a^{-1} \cdot a) \cdot c = c$.
+Right cancellation follows symmetrically.
+\end{proof}
+
+% ============================================================================
+\section{Canonical Examples and Non-Examples}
+% ============================================================================
+
+\begin{example}[Additive and Multiplicative Groups]
+\leavevmode
+\begin{itemize}
+    \item $(\Z, +)$, $(\Q, +)$, $(\R, +)$, and $(\C, +)$ are infinite abelian groups.
+    \item $(\Q^{\times}, \times)$, $(\R^{\times}, \times)$, and $(\C^{\times}, \times)$
+          (nonzero elements) are abelian groups; $(\R, \times)$ is \emph{not} a
+          group because $0$ has no multiplicative inverse.
+    \item $(\Z/n\Z, +)$ is a finite cyclic abelian group of order $n$.
+    \item $((\Z/n\Z)^{\times}, \times)$, the set of residue classes coprime to
+          $n$, is a finite abelian group of order $\varphi(n)$ (Euler's totient).
+\end{itemize}
+\end{example}
+
+\begin{example}[Non-Abelian Groups]
+\leavevmode
+\begin{itemize}
+    \item \textbf{General Linear Group $\GL_n(\R)$:} Invertible $n \times n$
+          real matrices under matrix multiplication ($\det A \neq 0$). For
+          $n \ge 2$, $AB \neq BA$ in general.
+    \item \textbf{Symmetric Group $S_3$:} The $3! = 6$ permutations of
+          $\{1, 2, 3\}$ under composition form the smallest non-abelian group.
+          For transpositions $(1\,2)$ and $(2\,3)$,
+          $(1\,2)(2\,3) = (1\,2\,3) \neq (1\,3\,2) = (2\,3)(1\,2)$.
+\end{itemize}
+\end{example}
+
+\begin{example}[Cayley Table of \texorpdfstring{$\Z/4\Z$}{Z/4Z}]
+Every row and column of a finite group's Cayley table contains each group
+element exactly once (a Latin square, directly guaranteed by the cancellation
+laws):
+\begin{center}
+\begin{tabular}{c|cccc}
+$+$ & $\bar{0}$ & $\bar{1}$ & $\bar{2}$ & $\bar{3}$ \\
+\hline
+$\bar{0}$ & $\bar{0}$ & $\bar{1}$ & $\bar{2}$ & $\bar{3}$ \\
+$\bar{1}$ & $\bar{1}$ & $\bar{2}$ & $\bar{3}$ & $\bar{0}$ \\
+$\bar{2}$ & $\bar{2}$ & $\bar{3}$ & $\bar{0}$ & $\bar{1}$ \\
+$\bar{3}$ & $\bar{3}$ & $\bar{0}$ & $\bar{1}$ & $\bar{2}$ \\
+\end{tabular}
+\end{center}
+\end{example}
+
+% ============================================================================
+\section{Subgroups, Homomorphisms, and Lagrange's Theorem}
+% ============================================================================
+
+\begin{definition}[Subgroup]
+A non-empty subset $H \subseteq G$ is a \textbf{subgroup} of $(G, \cdot)$,
+written $H \le G$, if $H$ is itself a group under the restriction of $\cdot$.
+Equivalently (the \emph{one-step subgroup test}): $H \neq \emptyset$ and
+$a \cdot b^{-1} \in H$ for all $a, b \in H$.
+\end{definition}
+
+\begin{definition}[Group Homomorphism and Isomorphism]
+A map $\phi : (G, \cdot) \to (H, *)$ is a \textbf{homomorphism} if
+$\phi(a \cdot b) = \phi(a) * \phi(b)$ for all $a, b \in G$. Its
+\textbf{kernel} is $\ker\phi = \{g \in G : \phi(g) = e_H\} \le G$. A bijective
+homomorphism is an \textbf{isomorphism} ($G \cong H$).
+\end{definition}
+
+\begin{theorem}[Lagrange's Theorem]
+If $G$ is a finite group and $H \le G$, then the order $|H|$ divides $|G|$.
+Specifically, $|G| = [G : H] \, |H|$, where $[G : H]$ is the number of distinct
+left cosets $gH = \{gh : h \in H\}$.
+\end{theorem}
+
+\begin{proof}
+Left cosets partition $G$: every $g \in G$ lies in $gH$, and if $g_1 H \cap g_2 H
+\neq \emptyset$, then $g_1 h_1 = g_2 h_2 \implies g_1 = g_2 h_2 h_1^{-1} \in g_2 H$,
+so $g_1 H = g_2 H$. Moreover, the map $h \mapsto gh$ is a bijection from $H$ to
+$gH$ (with inverse $x \mapsto g^{-1}x$), so every coset has cardinality $|H|$.
+Summing over the $[G:H]$ disjoint cosets yields $|G| = [G:H]|H|$.
+\end{proof}
+
+\begin{corollary}[Euler's and Fermat's Little Theorem]
+For any element $a$ of a finite group $G$, the order of $a$ divides $|G|$, so
+$a^{|G|} = e$. Applying this to $G = (\Z/n\Z)^{\times}$ (of order $\varphi(n)$)
+yields Euler's theorem: $a^{\varphi(n)} \equiv 1 \pmod{n}$ whenever
+$\gcd(a, n) = 1$. When $n = p$ is prime, $\varphi(p) = p - 1$, recovering
+Fermat's Little Theorem: $a^{p-1} \equiv 1 \pmod{p}$.
+\end{corollary}
+
+% ============================================================================
+\section{Connections to \texttt{Math-Supreme}}
+% ============================================================================
+
+\begin{itemize}
+    \item \texttt{Math/Discrete\_Math/Number\_Theory/Modulo\_Arithmetic/eulers\_totient\_function.py}\\
+          Computes $\varphi(n) = |(\Z/n\Z)^{\times}|$, the order of the
+          multiplicative group modulo $n$.
+    \item \texttt{Math/Discrete\_Math/Number\_Theory/Modulo\_Arithmetic/fermat\_little\_theorem.py}\\
+          Applies Lagrange's theorem in $(\Z/p\Z)^{\times}$ for primality and
+          modular inverses.
+    \item \texttt{Math/Discrete\_Math/Cryptography\_Basics/diffie\_hellman.py}\\
+          Key exchange based on the discrete logarithm problem in cyclic
+          subgroups of $(\Z/p\Z)^{\times}$.
+    \item \texttt{Math/Linear\_Algebra/Matrices/matrix\_inverse.py}\\
+          Computes inverses in the non-abelian group $\GL_n(\R)$.
+\end{itemize}
+
+\end{document}
