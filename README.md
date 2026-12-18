@@ -40,9 +40,9 @@ the repository.
   - [x] `complex_operations.py`
   - [x] `polar_form.py`
   - [x] `de_moivre_theorem.py`
-- [ ] `Abstract_Algebra_Intro/`
-  - [ ] `group_axioms.tex`
-  - [ ] `ring_field_comparison.tex`
+- [x] `Abstract_Algebra_Intro/`
+  - [x] `group_axioms.tex`
+  - [x] `ring_field_comparison.tex`
 
 ---
 
