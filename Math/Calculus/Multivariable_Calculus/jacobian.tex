@@ -1,0 +1,333 @@
+% Jacobian Matrix, Determinant, and Change of Variables in Multivariable Calculus
+% Part of Math-Supreme: Math/Calculus/Multivariable_Calculus/jacobian.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={The Jacobian Matrix and Change of Variables},
+    pdfauthor={Math-Supreme}
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+\title{\textbf{The Jacobian Matrix, Determinant, and Change of Variables}}
+\author{Math-Supreme --- Multivariable Calculus Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Jacobian matrix generalizes the single-variable derivative to vector-valued
+functions $\vect{f} : U \subseteq \R^n \to \R^m$. While partial derivatives can
+be evaluated numerically in Python, the geometric meaning of the Jacobian
+determinant---local volume scaling, orientation, and coordinate-system
+distortion---is best understood analytically. This note presents the formal
+definitions, geometric intuition, key theorems (chain rule, inverse function
+theorem, and change of variables), complete derivations for polar, cylindrical,
+and spherical coordinates, and numerical stability notes linking to the
+\texttt{Math/Calculus/Multivariable\_Calculus/} package.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ============================================================================
+\section{Motivation: Local Linear Approximation}
+% ============================================================================
+
+For a differentiable scalar function $g : \R \to \R$, the derivative $g'(a)$
+defines the best linear approximation near $a$:
+\[
+    g(a + h) = g(a) + g'(a) h + o(|h|) \qquad \text{as } h \to 0.
+\]
+For a vector-valued map $\vect{f} : U \subseteq \R^n \to \R^m$ with component
+functions $\vect{f}(\vect{x}) = (f_1(\vect{x}), \dots, f_m(\vect{x}))^{\top}$,
+differentiability at $\vect{a} \in U$ means there exists a unique linear map
+$L : \R^n \to \R^m$ such that
+\[
+    \lim_{\vect{h} \to \vect{0}}
+    \frac{\|\vect{f}(\vect{a} + \vect{h}) - \vect{f}(\vect{a}) - L\vect{h}\|}{\|\vect{h}\|}
+    = 0.
+\]
+In the standard bases of $\R^n$ and $\R^m$, the matrix representation of $L$ is
+the \emph{Jacobian matrix} $J_{\vect{f}}(\vect{a})$.
+
+% ============================================================================
+\section{Formal Definitions}
+% ============================================================================
+
+\begin{definition}[Jacobian Matrix]
+Let $U \subseteq \R^n$ be open and let $\vect{f} : U \to \R^m$ have all first-order
+partial derivatives at $\vect{x} \in U$. The \textbf{Jacobian matrix} of
+$\vect{f}$ at $\vect{x}$ is the $m \times n$ matrix
+\[
+    J_{\vect{f}}(\vect{x})
+    = \frac{\partial (f_1, \dots, f_m)}{\partial (x_1, \dots, x_n)}
+    = \begin{pmatrix}
+        \pdv{f_1}{x_1} & \pdv{f_1}{x_2} & \cdots & \pdv{f_1}{x_n} \\[6pt]
+        \pdv{f_2}{x_1} & \pdv{f_2}{x_2} & \cdots & \pdv{f_2}{x_n} \\[4pt]
+        \vdots         & \vdots         & \ddots & \vdots         \\[4pt]
+        \pdv{f_m}{x_1} & \pdv{f_m}{x_2} & \cdots & \pdv{f_m}{x_n}
+      \end{pmatrix}
+    \in \R^{m \times n}.
+\]
+Equivalently, row $i$ is the transpose of the gradient $\nabla f_i(\vect{x})^{\top}$,
+and column $j$ is the partial derivative vector $\pdv{\vect{f}}{x_j}(\vect{x})$.
+\end{definition}
+
+\begin{remark}[Special Cases]
+\leavevmode
+\begin{itemize}
+    \item $m = 1, n \ge 1$ (scalar field $f : \R^n \to \R$):
+          $J_f(\vect{x}) = \nabla f(\vect{x})^{\top}$ is a $1 \times n$ row vector.
+    \item $m \ge 1, n = 1$ (parametric curve $\vect{r} : \R \to \R^m$):
+          $J_{\vect{r}}(t) = \vect{r}'(t)$ is the $m \times 1$ tangent (velocity) vector.
+    \item $m = n$ (coordinate transformation $\vect{T} : \R^n \to \R^n$):
+          $J_{\vect{T}}(\vect{x})$ is a square $n \times n$ matrix whose determinant
+          is the \textbf{Jacobian determinant}, denoted $\det J_{\vect{T}}(\vect{x})$
+          or $\frac{\partial(x_1,\dots,x_n)}{\partial(u_1,\dots,u_n)}$.
+\end{itemize}
+\end{remark}
+
+% ============================================================================
+\section{Geometric Meaning of the Jacobian Determinant}
+% ============================================================================
+
+Consider a $C^1$ transformation $\vect{T}(u, v) = (x(u,v), y(u,v))$ mapping a
+tiny rectangle $[u, u + \Delta u] \times [v, v + \Delta v]$ in the $(u,v)$-plane
+into the $(x,y)$-plane. By first-order Taylor expansion:
+\begin{align*}
+    \vect{T}(u + \Delta u, v) - \vect{T}(u, v)
+        &\approx \pdv{\vect{T}}{u}\Delta u
+        = \begin{pmatrix} \pdv{x}{u} \\ \pdv{y}{u} \end{pmatrix} \Delta u, \\
+    \vect{T}(u, v + \Delta v) - \vect{T}(u, v)
+        &\approx \pdv{\vect{T}}{v}\Delta v
+        = \begin{pmatrix} \pdv{x}{v} \\ \pdv{y}{v} \end{pmatrix} \Delta v.
+\end{align*}
+The image of the infinitesimal rectangle is approximately the parallelogram
+spanned by these two tangent vectors, whose signed area is the $2 \times 2$
+determinant:
+\[
+    \Delta A_{xy}
+    \approx \left|
+        \det \begin{pmatrix}
+            \pdv{x}{u} & \pdv{x}{v} \\[4pt]
+            \pdv{y}{u} & \pdv{y}{v}
+        \end{pmatrix}
+    \right| \Delta u \, \Delta v
+    = \left|\det J_{\vect{T}}(u, v)\right| \Delta u \, \Delta v.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1, >=stealth]
+    % Left: (u, v)-plane
+    \draw[->] (-0.3, 0) -- (3.0, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 2.6) node[above] {$v$};
+    \fill[blue!15] (0.9, 0.7) rectangle (2.1, 1.8);
+    \draw[blue!70!black, thick] (0.9, 0.7) rectangle (2.1, 1.8);
+    \node[below] at (1.5, 0.65) {$\Delta u$};
+    \node[left] at (0.85, 1.25) {$\Delta v$};
+    \node[blue!70!black] at (1.5, 1.25) {$\Delta A_{uv}$};
+    \node at (1.35, -0.75) {\small Parameter space $(u,v)$};
+
+    % Mapping arrow
+    \draw[->, thick] (3.3, 1.35) to[bend left=20] node[above] {$\vect{T}(u,v)$} (5.3, 1.35);
+
+    % Right: (x, y)-plane
+    \begin{scope}[xshift=5.8cm]
+        \draw[->] (-0.3, 0) -- (3.4, 0) node[right] {$x$};
+        \draw[->] (0, -0.3) -- (0, 2.6) node[above] {$y$};
+        \coordinate (P0) at (0.7, 0.5);
+        \coordinate (P1) at (2.4, 0.95);
+        \coordinate (P2) at (1.35, 1.95);
+        \coordinate (P3) at (3.05, 2.40);
+        \fill[orange!20] (P0) -- (P1) -- (P3) -- (P2) -- cycle;
+        \draw[orange!80!black, thick] (P0) -- (P1) -- (P3) -- (P2) -- cycle;
+        \draw[->, red!70!black, very thick] (P0) -- (P1)
+            node[midway, below right, font=\scriptsize] {$\pdv{\vect{T}}{u}\Delta u$};
+        \draw[->, teal!70!black, very thick] (P0) -- (P2)
+            node[midway, left, font=\scriptsize] {$\pdv{\vect{T}}{v}\Delta v$};
+        \node[orange!70!black, font=\small] at (1.9, 1.45) {$|\det J_{\vect{T}}|\,\Delta A_{uv}$};
+        \node at (1.65, -0.75) {\small Image space $(x,y)$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Local area distortion under a smooth map $\vect{T} : \R^2 \to \R^2$.
+The Jacobian determinant $|\det J_{\vect{T}}|$ is the local area scaling factor.}
+\label{fig:jacobian-area}
+\end{figure}
+
+In general dimension $n$, $|\det J_{\vect{T}}(\vect{u})|$ measures the local
+$n$-dimensional volume scaling factor, while its sign encodes orientation:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition on $\det J_{\vect{T}}(\vect{a})$ & Geometric Interpretation \\
+\midrule
+$\det J_{\vect{T}}(\vect{a}) > 0$ & Locally invertible and orientation-preserving \\
+$\det J_{\vect{T}}(\vect{a}) < 0$ & Locally invertible and orientation-reversing \\
+$\det J_{\vect{T}}(\vect{a}) = 0$ & Singular point (local collapse / folding of volume) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================================
+\section{Fundamental Theorems}
+% ============================================================================
+
+\begin{theorem}[Multivariable Chain Rule]
+Let $\vect{f} : U \subseteq \R^n \to \R^m$ be differentiable at $\vect{a}$ and
+$\vect{g} : V \subseteq \R^m \to \R^p$ be differentiable at $\vect{f}(\vect{a})$.
+Then $\vect{g} \circ \vect{f}$ is differentiable at $\vect{a}$ and
+\[
+    J_{\vect{g} \circ \vect{f}}(\vect{a})
+    = J_{\vect{g}}(\vect{f}(\vect{a})) \, J_{\vect{f}}(\vect{a}).
+\]
+\end{theorem}
+
+\begin{theorem}[Change of Variables in $\R^n$]
+Let $U, V \subseteq \R^n$ be open sets and $\vect{T} : U \to V$ be a $C^1$
+diffeomorphism (bijective with $C^1$ inverse). For any integrable function
+$f : V \to \R$,
+\[
+    \int_{V} f(\vect{x}) \dd \vect{x}
+    = \int_{U} f(\vect{T}(\vect{u})) \left|\det J_{\vect{T}}(\vect{u})\right| \dd \vect{u}.
+\]
+\end{theorem}
+
+\begin{theorem}[Inverse Function Theorem]
+Let $\vect{f} : U \subseteq \R^n \to \R^n$ be $C^1$ on an open set $U$ containing
+$\vect{a}$. If $\det J_{\vect{f}}(\vect{a}) \neq 0$, then there exist open
+neighborhoods $W \subseteq U$ of $\vect{a}$ and $Z$ of $\vect{f}(\vect{a})$ such
+that $\vect{f} : W \to Z$ is a $C^1$ diffeomorphism, and for all $\vect{x} \in W$,
+\[
+    J_{\vect{f}^{-1}}(\vect{f}(\vect{x})) = \left(J_{\vect{f}}(\vect{x})\right)^{-1}.
+\]
+\end{theorem}
+
+% ============================================================================
+\section{Canonical Coordinate Transformations}
+% ============================================================================
+
+\subsection{Polar Coordinates in \texorpdfstring{$\R^2$}{R2}}
+For $(x, y) = \vect{T}(r, \theta) = (r\cos\theta, r\sin\theta)$ with $r \ge 0$,
+$\theta \in [0, 2\pi)$:
+\[
+    J_{\vect{T}}(r, \theta)
+    = \begin{pmatrix}
+        \cos\theta & -r\sin\theta \\
+        \sin\theta &  r\cos\theta
+      \end{pmatrix},
+    \qquad
+    \det J_{\vect{T}}(r, \theta)
+    = r\cos^2\theta + r\sin^2\theta = r.
+\]
+Hence $\dd x \dd y = r \dd r \dd \theta$. Note that $r = 0$ is a coordinate
+singularity where $\det J_{\vect{T}} = 0$ (the entire line $r = 0$ collapses to
+the origin), yet the set $\{r = 0\}$ has measure zero and does not affect
+integration.
+
+\subsection{Cylindrical Coordinates in \texorpdfstring{$\R^3$}{R3}}
+For $(x, y, z) = (r\cos\theta, r\sin\theta, z)$:
+\[
+    J_{\vect{T}}(r, \theta, z)
+    = \begin{pmatrix}
+        \cos\theta & -r\sin\theta & 0 \\
+        \sin\theta &  r\cos\theta & 0 \\
+        0          &  0           & 1
+      \end{pmatrix},
+    \qquad
+    \det J_{\vect{T}}(r, \theta, z) = r,
+    \qquad
+    \dd x \dd y \dd z = r \dd r \dd \theta \dd z.
+\]
+
+\subsection{Spherical Coordinates in \texorpdfstring{$\R^3$}{R3}}
+For $(x, y, z) = (\rho\sin\phi\cos\theta,\, \rho\sin\phi\sin\theta,\, \rho\cos\phi)$
+with $\rho \ge 0$, $\phi \in [0, \pi]$, $\theta \in [0, 2\pi)$:
+\[
+    J_{\vect{T}}(\rho, \phi, \theta)
+    = \begin{pmatrix}
+        \sin\phi\cos\theta & \rho\cos\phi\cos\theta & -\rho\sin\phi\sin\theta \\
+        \sin\phi\sin\theta & \rho\cos\phi\sin\theta &  \rho\sin\phi\cos\theta \\
+        \cos\phi           & -\rho\sin\phi          &  0
+      \end{pmatrix}.
+\]
+Expanding along the third row gives:
+\begin{align*}
+    \det J_{\vect{T}}(\rho, \phi, \theta)
+    &= \cos\phi \left(\rho^2 \cos\phi\sin\phi\cos^2\theta
+                     + \rho^2 \cos\phi\sin\phi\sin^2\theta\right) \\
+    &\quad + \rho\sin\phi \left(\rho\sin^2\phi\cos^2\theta
+                               + \rho\sin^2\phi\sin^2\theta\right) \\
+    &= \rho^2 \sin\phi \left(\cos^2\phi + \sin^2\phi\right)
+     = \rho^2 \sin\phi.
+\end{align*}
+Since $\rho \ge 0$ and $\sin\phi \ge 0$ on $[0, \pi]$, the volume element is
+$\dd x \dd y \dd z = \rho^2 \sin\phi \dd \rho \dd \phi \dd \theta$.
+
+\begin{example}[Gaussian Integral via the Polar Jacobian]
+Let $I = \int_{-\infty}^{\infty} e^{-x^2}\dd x$. Squaring and switching to polar
+coordinates using $\dd x \dd y = r \dd r \dd \theta$:
+\[
+    I^2
+    = \iint_{\R^2} e^{-(x^2 + y^2)} \dd x \dd y
+    = \int_{0}^{2\pi} \int_{0}^{\infty} e^{-r^2} r \dd r \dd \theta
+    = 2\pi \left[-\frac{1}{2}e^{-r^2}\right]_{0}^{\infty}
+    = \pi.
+\]
+Therefore $I = \sqrt{\pi}$.
+\end{example}
+
+% ============================================================================
+\section{Numerical Computation and Repository Links}
+% ============================================================================
+
+When $\vect{f}$ is supplied only as a black-box callable in Python, each entry
+of $J_{\vect{f}}(\vect{x})$ is approximated by the central finite difference
+\[
+    \pdv{f_i}{x_j}(\vect{x})
+    \approx \frac{f_i(\vect{x} + h\vect{e}_j) - f_i(\vect{x} - h\vect{e}_j)}{2h}
+    = \pdv{f_i}{x_j}(\vect{x}) + O(h^2).
+\]
+In IEEE~754 double precision ($\varepsilon_{\text{mach}} \approx 2.22 \times 10^{-16}$),
+choosing $h$ too small amplifies floating-point cancellation error ($O(\varepsilon_{\text{mach}}/h)$),
+whereas choosing $h$ too large increases truncation error ($O(h^2)$). Balancing
+the two yields the optimal step size
+\[
+    h_{\mathrm{opt}} \approx \varepsilon_{\text{mach}}^{1/3} \approx 6 \times 10^{-6}.
+\]
+
+\paragraph{Related Modules in \texttt{Math-Supreme}:}
+\begin{itemize}
+    \item \texttt{Math/Calculus/Multivariable\_Calculus/partial\_derivatives.py}\\
+          Central-difference partial derivatives $\pdv{f}{x_j}$.
+    \item \texttt{Math/Calculus/Multivariable\_Calculus/gradient\_vector.py}\\
+          Gradient $\nabla f$, the $m = 1$ transpose of the Jacobian.
+    \item \texttt{Math/Calculus/Multivariable\_Calculus/double\_integral\_eval.py}\\
+          Numerical evaluation of double integrals over 2D domains.
+    \item \texttt{Math/Linear\_Algebra/Matrices/determinant.py}\\
+          Exact/numerical determinant computation for square Jacobian matrices.
+\end{itemize}
+
+\end{document}

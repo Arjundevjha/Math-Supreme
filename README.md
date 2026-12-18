@@ -76,14 +76,14 @@ the repository.
   - [x] `euler_method.py`
   - [x] `runge_kutta_4th_order.py`
   - [x] `second_order_homogeneous.py`
-- [ ] `Multivariable_Calculus/`
+- [x] `Multivariable_Calculus/`
   - [x] `partial_derivatives.py`
   - [x] `gradient_vector.py`
   - [x] `directional_derivative.py`
   - [x] `divergence_and_curl.py`
   - [x] `double_integral_eval.py`
   - [x] `lagrange_multipliers.py`
-  - [ ] `jacobian.tex`
+  - [x] `jacobian.tex`
 - [x] `Series_Expansion/`
   - [x] `maclaurin_series.py`
   - [x] `fourier_series.py`
