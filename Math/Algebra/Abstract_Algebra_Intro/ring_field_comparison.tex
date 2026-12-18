@@ -1,0 +1,218 @@
+% Rings, Integral Domains, and Fields: Axioms, Comparisons, and Counterexamples
+% Part of Math-Supreme: Math/Algebra/Abstract_Algebra_Intro/ring_field_comparison.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={Rings, Integral Domains, and Fields: Structural Comparison},
+    pdfauthor={Math-Supreme}
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{\textbf{Rings, Integral Domains, and Fields: A Structural Comparison}}
+\author{Math-Supreme --- Abstract Algebra Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rings and fields equip a set with \emph{two} compatible binary operations
+(addition and multiplication). While arithmetic in Python floats or integers
+hides subtle algebraic distinctions, questions such as when polynomials factor
+uniquely, when linear systems admit unique solutions, or when modular inverses
+exist depend critically on whether the underlying structure is a ring, an
+integral domain, or a field. This note formalizes the axioms, visualizes the
+inclusion hierarchy, contrasts key properties with concrete counterexamples, and
+connects these structures to \texttt{Math-Supreme} modules.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ============================================================================
+\section{Formal Definitions}
+% ============================================================================
+
+\begin{definition}[Ring with Unity]
+A \textbf{ring} (with multiplicative identity $1$) is a triple $(R, +, \cdot)$
+such that:
+\begin{enumerate}
+    \item $(R, +)$ is an abelian group with additive identity $0$.
+    \item $(R, \cdot)$ is a monoid with multiplicative identity $1$.
+    \item Multiplication distributes over addition on both sides: for all
+          $a, b, c \in R$,
+          \[
+              a \cdot (b + c) = a \cdot b + a \cdot c
+              \qquad\text{and}\qquad
+              (a + b) \cdot c = a \cdot c + b \cdot c.
+          \]
+\end{enumerate}
+If $a \cdot b = b \cdot a$ for all $a, b \in R$, then $R$ is a
+\textbf{commutative ring}.
+\end{definition}
+
+\begin{definition}[Zero Divisors and Integral Domain]
+In a commutative ring $R$ with $1 \neq 0$, a nonzero element $a \in R$ is a
+\textbf{zero divisor} if there exists a nonzero $b \in R$ such that
+$a \cdot b = 0$. A commutative ring with $1 \neq 0$ and \emph{no zero divisors}
+is called an \textbf{integral domain}.
+\end{definition}
+
+\begin{definition}[Field]
+A \textbf{field} is a commutative ring $(F, +, \cdot)$ with $1 \neq 0$ in which
+every nonzero element has a multiplicative inverse; equivalently,
+$(F \setminus \{0\}, \cdot)$ is an abelian group.
+\end{definition}
+
+\begin{remark}[Division Rings]
+Dropping commutativity of multiplication from the field axioms yields a
+\textbf{division ring} (or skew field), such as Hamilton's quaternions
+$\mathbb{H}$. By Wedderburn's Little Theorem, every \emph{finite} division ring
+is automatically a field.
+\end{remark}
+
+% ============================================================================
+\section{Inclusion Hierarchy and Side-by-Side Comparison}
+% ============================================================================
+
+Every field is an integral domain, and every integral domain is a commutative
+ring with unity. Each inclusion is strict:
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    box/.style={
+        draw=blue!60!black, fill=blue!6, rounded corners=4pt,
+        minimum width=2.8cm, minimum height=0.95cm, align=center, font=\small
+    },
+    >=stealth
+]
+    \node[box] (ring) at (0, 0) {\textbf{Rings}\\{\scriptsize $M_n(\R)$}};
+    \node[box] (cring) at (3.6, 0) {\textbf{Comm. Rings}\\{\scriptsize $\Z/6\Z$}};
+    \node[box] (idom) at (7.4, 0) {\textbf{Integral Domains}\\{\scriptsize $\Z$, $\R[x]$}};
+    \node[box, fill=teal!12, draw=teal!60!black] (field) at (11.2, 0) {\textbf{Fields}\\{\scriptsize $\Q, \R, \C, \F_p$}};
+
+    \draw[->, thick] (field) -- (idom) node[midway, above, font=\scriptsize] {$\subset$};
+    \draw[->, thick] (idom) -- (cring) node[midway, above, font=\scriptsize] {$\subset$};
+    \draw[->, thick] (cring) -- (ring) node[midway, above, font=\scriptsize] {$\subset$};
+\end{tikzpicture}
+\caption{Strict inclusion chain from fields to general rings, with canonical
+separating examples at each level.}
+\label{fig:ring-field-hierarchy}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Property & Ring & Comm.\ Ring & Integral Domain & Field \\
+\midrule
+$(R, +)$ abelian group        & \checkmark & \checkmark & \checkmark & \checkmark \\
+Associative $\cdot$ with $1$  & \checkmark & \checkmark & \checkmark & \checkmark \\
+Distributivity                & \checkmark & \checkmark & \checkmark & \checkmark \\
+Commutative $\cdot$ ($ab=ba$) & --         & \checkmark & \checkmark & \checkmark \\
+No zero divisors              & --         & --         & \checkmark & \checkmark \\
+Multiplicative cancellation   & --         & --         & \checkmark & \checkmark \\
+Every $a \neq 0$ invertible   & --         & --         & --         & \checkmark \\
+Canonical example             & $M_2(\R)$  & $\Z/6\Z$   & $\Z$, $\Q[x]$ & $\Q, \R, \C, \F_p$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================================
+\section{Key Theorems and Separating Counterexamples}
+% ============================================================================
+
+\begin{theorem}[Every Field is an Integral Domain]
+If $F$ is a field and $a, b \in F$ satisfy $ab = 0$, then $a = 0$ or $b = 0$.
+\end{theorem}
+
+\begin{proof}
+Suppose $a \neq 0$. Since $F$ is a field, $a^{-1} \in F$ exists, and
+\[
+    b = 1 \cdot b = (a^{-1} a) b = a^{-1}(ab) = a^{-1} \cdot 0 = 0.
+\]
+\end{proof}
+
+\begin{theorem}[Finite Integral Domains are Fields]
+Every finite integral domain $D$ is a field.
+\end{theorem}
+
+\begin{proof}
+Let $a \in D \setminus \{0\}$ and define $L_a : D \to D$ by $L_a(x) = ax$.
+Because $D$ has no zero divisors, $ax = ay \implies a(x - y) = 0 \implies x = y$,
+so $L_a$ is injective. Since $D$ is finite, any injective map $D \to D$ is also
+surjective; hence there exists $b \in D$ such that $ab = 1$.
+\end{proof}
+
+\begin{theorem}[Characterization of \texorpdfstring{$\Z/n\Z$}{Z/nZ}]
+For an integer $n \ge 2$, the modular ring $\Z/n\Z$ is a field if and only if
+$n$ is prime.
+\end{theorem}
+
+\begin{proof}
+If $n = pq$ is composite ($1 < p, q < n$), then $\bar{p} \neq \bar{0}$ and
+$\bar{q} \neq \bar{0}$ yet $\bar{p}\cdot\bar{q} = \bar{0}$, so $\Z/n\Z$ has zero
+divisors and is not even an integral domain. Conversely, if $n = p$ is prime,
+then $p \mid ab \implies p \mid a$ or $p \mid b$, so $\Z/p\Z$ is a finite
+integral domain and therefore a field (denoted $\F_p$).
+\end{proof}
+
+\begin{example}[Why Zero Divisors Break Algebra]
+In $\Z/6\Z$, the quadratic equation $x^2 - x \equiv 0 \pmod{6}$ factors as
+$x(x - 1) \equiv 0 \pmod{6}$, yet it has \textbf{four} solutions:
+$x \in \{\bar{0}, \bar{1}, \bar{3}, \bar{4}\}$ because
+$\bar{3} \cdot \bar{2} = \bar{0}$ and $\bar{4} \cdot \bar{3} = \bar{0}$.
+Over any field $F$ (or integral domain), a degree-$d$ polynomial in $F[x]$ has
+at most $d$ roots.
+\end{example}
+
+\begin{example}[Non-Commutative Ring with Zero Divisors: \texorpdfstring{$M_2(\R)$}{M2(R)}]
+In the ring of $2 \times 2$ real matrices,
+\[
+    \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}
+    \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}
+    = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
+\]
+showing that $M_2(\R)$ is neither commutative nor an integral domain.
+\end{example}
+
+% ============================================================================
+\section{Why This Distinction Matters in Computation}
+% ============================================================================
+
+\begin{itemize}
+    \item \textbf{Linear Algebra (\texttt{Math/Linear\_Algebra/}):}
+          Gaussian elimination and matrix inversion divide by pivot elements,
+          which requires working over a \emph{field} ($\Q, \R, \C, \F_p$).
+    \item \textbf{Polynomials (\texttt{Math/Algebra/Polynomials/}):}
+          For any field $F$, the polynomial ring $F[x]$ is an integral domain
+          admitting Euclidean division (hence remainder and factor theorems).
+    \item \textbf{Cryptography (\texttt{Math/Discrete\_Math/Cryptography\_Basics/}):}
+          RSA works in the composite ring $\Z/(pq)\Z$ (whose units form a group
+          of hidden order $(p-1)(q-1)$), whereas Diffie--Hellman and elliptic
+          curve cryptography operate over finite fields $\F_p$.
+\end{itemize}
+
+\end{document}
