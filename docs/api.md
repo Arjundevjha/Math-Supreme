@@ -48,7 +48,11 @@
     options:
       show_root_heading: true
 
-## Calculus — Multivariable & Series Expansion
+## Calculus — Multivariable, Implicit Differentiation & Series Expansion
+
+::: Math.Calculus.Differentiation.implicit_differentiation
+    options:
+      show_root_heading: true
 
 ::: Math.Calculus.Multivariable_Calculus
     options:
