@@ -100,6 +100,12 @@
     options:
       show_root_heading: true
 
+## Geometry — Euclidean Perimeter & Surface Area
+
+::: Math.Geometry.Euclidean_Geometry.Perimeter_and_Surface_Area
+    options:
+      show_root_heading: true
+
 ## Applied Math — Engineering
 
 ::: Math.Applied_Math.Engineering
