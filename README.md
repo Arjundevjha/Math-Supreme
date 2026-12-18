@@ -184,10 +184,10 @@ the repository.
     - [ ] `parabola.py`
     - [ ] `ellipse.py`
     - [ ] `hyperbola.py`
-  - [ ] `transformations/`
-    - [ ] `translate.py`
-    - [ ] `reflect.py`
-    - [ ] `rotate.py`
+  - [x] `transformations/`
+    - [x] `translate.py`
+    - [x] `reflect.py`
+    - [x] `rotate.py`
   - [ ] `3D_Geometry/`
     - [ ] `distance_point_to_plane.py`
     - [ ] `line_plane_intersection.py`
