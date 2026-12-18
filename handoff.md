@@ -1,3 +1,13 @@
+# Handoff Summary - Dec 19 Implicit Differentiation (`feat/roadmap-dec19-implicit-differentiation`)
+
+## Executive Summary (2026-12-19)
+- **Calculus — Differentiation (`implicit_differentiation.py`)**:
+  - Implemented [`implicit_differentiation.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Math/Calculus/Differentiation/implicit_differentiation.py) completing the `Calculus/Differentiation/` section of [`README.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/README.md).
+  - Provides numerical implicit differentiation (`implicit_derivative`, `implicit_second_derivative`, `implicit_tangent_line`) using $O(h^2)$ central finite differences AND exact symbolic/numerical bivariate polynomial implicit differentiation (`polynomial_implicit_partials`, `polynomial_implicit_derivative`), with strict validation (boolean/NaN/inf/non-callable rejection, vertical-tangent guard $|F_y| \le \text{tol}$, coordinate cap `<= 1e100`, polynomial term/exponent DoS caps) and zero stdlib `math` imports.
+  - Added [`Tests/test_implicit_differentiation.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Tests/test_implicit_differentiation.py) (11 tests) and updated [`docs/api.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/docs/api.md).
+
+---
+
 # Handoff Summary - Dec 17 Volume Speed, Security & Exports (`perf/dec17-volume-speed-security-exports`)
 
 ## Executive Summary (2026-12-17)

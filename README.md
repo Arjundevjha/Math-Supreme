@@ -58,7 +58,7 @@ the repository.
   - [x] `quotient_rule.py`
   - [x] `second_derivatives.py`
   - [x] `utils.py`
-  - [ ] `implicit_differentiation.py`
+  - [x] `implicit_differentiation.py`
 - [x] `Applications_of_Derivatives/`
   - [x] `curve_sketching.py`
   - [x] `optimization_problems.py`
