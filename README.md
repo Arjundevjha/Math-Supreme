@@ -166,9 +166,9 @@ the repository.
     - [x] `cylinder.py`
     - [x] `prism.py`
     - [x] `sphere.py`
-  - [ ] `Perimeter_and_Surface_Area/`
-    - [ ] `surface_area_3d.py`
-    - [ ] `perimeter_2d.py`
+  - [x] `Perimeter_and_Surface_Area/`
+    - [x] `surface_area_3d.py`
+    - [x] `perimeter_2d.py`
   - [x] `pythagoras_theorem.py`
   - [ ] `congruence_theorems.tex`
   - [ ] `similarity_theorems.tex`
