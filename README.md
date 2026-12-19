@@ -362,7 +362,7 @@ the repository.
 ## Complex Analysis
 
 - [ ] `Calculus_of_Residues/`
-  - [ ] `cauchy_riemann.py`
+  - [x] `cauchy_riemann.py`
   - [ ] `residue_theorem.tex`
   - [ ] `conformal_mapping.tex`
 

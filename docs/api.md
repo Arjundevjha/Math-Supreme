@@ -110,6 +110,12 @@
     options:
       show_root_heading: true
 
+## Complex Analysis — Calculus of Residues
+
+::: Math.Complex_Analysis.Calculus_of_Residues
+    options:
+      show_root_heading: true
+
 ## Applied Math — Engineering
 
 ::: Math.Applied_Math.Engineering
