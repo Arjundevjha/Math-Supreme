@@ -216,8 +216,8 @@ the repository.
   - [x] `arccos.py`
   - [x] `sine_cosine_rule.py`
   - [ ] `trig_graphs.tex`
-- [ ] `Differential_Geometry_Intro/`
-  - [ ] `curvature_and_torsion.py`
+- [x] `Differential_Geometry_Intro/`
+  - [x] `curvature_and_torsion.py`
 
 ---
 

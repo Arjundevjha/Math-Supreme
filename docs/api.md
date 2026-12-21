@@ -121,3 +121,9 @@
 ::: Math.Applied_Math.Engineering
     options:
       show_root_heading: true
+
+## Geometry — Differential Geometry Intro
+
+::: Math.Geometry.Differential_Geometry_Intro
+    options:
+      show_root_heading: true
