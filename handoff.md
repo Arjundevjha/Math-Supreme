@@ -1,3 +1,13 @@
+# Handoff Summary - Dec 21 Differential Geometry Curvature & Torsion (`feat/roadmap-dec21-curvature-and-torsion`)
+
+## Executive Summary (2026-12-21)
+- **Geometry — Differential Geometry Intro (`curvature_and_torsion.py`)**:
+  - Implemented [`curvature_and_torsion.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Math/Geometry/Differential_Geometry_Intro/curvature_and_torsion.py) and [`Differential_Geometry_Intro/__init__.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Math/Geometry/Differential_Geometry_Intro/__init__.py), completing the `Differential_Geometry_Intro/` section in [`README.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/README.md).
+  - Provides `curve_derivatives`, `curvature`, `radius_of_curvature`, `torsion`, and `frenet_serret_frame` reusing `cross_product`, `dot_product`, `vector_magnitude`, and `Math.utils.math_utils` with zero stdlib `math` imports.
+  - Added [`Tests/test_curvature_and_torsion.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Tests/test_curvature_and_torsion.py) (5 tests) and updated [`docs/api.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/docs/api.md).
+
+---
+
 # Handoff Summary - Dec 20 Complex Analysis Cauchy-Riemann (`feat/roadmap-dec20-cauchy-riemann`)
 
 ## Executive Summary (2026-12-20)
