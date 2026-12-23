@@ -98,9 +98,13 @@
     options:
       show_root_heading: true
 
-## Geometry — Analytic Geometry Transformations
+## Geometry — Analytic Geometry Transformations & Conic Sections
 
 ::: Math.Geometry.Analytic_Geometry.transformations
+    options:
+      show_root_heading: true
+
+::: Math.Geometry.Analytic_Geometry.conic_sections
     options:
       show_root_heading: true
 
