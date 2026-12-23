@@ -179,11 +179,11 @@ the repository.
     - [x] `slope.py`
     - [x] `line_from_points.py`
     - [x] `intersection.py`
-  - [ ] `conic_sections/`
-    - [ ] `circle.py`
-    - [ ] `parabola.py`
-    - [ ] `ellipse.py`
-    - [ ] `hyperbola.py`
+  - [x] `conic_sections/`
+    - [x] `circle.py`
+    - [x] `parabola.py`
+    - [x] `ellipse.py`
+    - [x] `hyperbola.py`
   - [x] `transformations/`
     - [x] `translate.py`
     - [x] `reflect.py`
