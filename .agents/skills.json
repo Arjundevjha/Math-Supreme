@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "path": "~/dotfiles/skills/library",
+      "include_only": [
+        "python-pro",
+        "python-pylint-standards",
+        "python-testing-best-practices"
+      ]
+    }
+  ]
+}
