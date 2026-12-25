@@ -194,7 +194,7 @@ the repository.
     - [ ] `distance_point_to_plane.py`
     - [ ] `line_plane_intersection.py`
     - [ ] `sphere_equation.py`
-  - [ ] `area_collinearity.py`
+  - [x] `area_collinearity.py`
 - [ ] `Trigonometry/`
   - [x] `taylor_series.py`
   - [x] `Trig_Functions/`
