@@ -108,6 +108,10 @@
     options:
       show_root_heading: true
 
+::: Math.Geometry.Analytic_Geometry.area_collinearity
+    options:
+      show_root_heading: true
+
 ## Geometry — Euclidean Perimeter & Surface Area
 
 ::: Math.Geometry.Euclidean_Geometry.Perimeter_and_Surface_Area
