@@ -1,5 +1,7 @@
 # Math Repository
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 This repository contains a growing collection of mathematics-related Python
 scripts and \LaTeX{} notes. Content is organized by topic, allowing you to easily
 explore concepts or add new material.
