@@ -54,6 +54,10 @@
     options:
       show_root_heading: true
 
+::: Math.Calculus.Integration.definite_integral_area
+    options:
+      show_root_heading: true
+
 ::: Math.Calculus.Multivariable_Calculus
     options:
       show_root_heading: true

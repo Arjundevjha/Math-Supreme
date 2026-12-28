@@ -68,7 +68,7 @@ the repository.
 - [x] `Integration/`
   - [x] `NumIntegration.py`
   - [x] `TrigIntegration.py`
-  - [ ] `definite_integral_area.py`
+  - [x] `definite_integral_area.py`
   - [ ] `integration_by_substitution.py`
   - [ ] `partial_fractions.py`
   - [ ] `improper_integrals.py`
