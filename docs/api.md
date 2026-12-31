@@ -62,6 +62,10 @@
     options:
       show_root_heading: true
 
+::: Math.Calculus.Integration.partial_fractions
+    options:
+      show_root_heading: true
+
 ::: Math.Calculus.Multivariable_Calculus
     options:
       show_root_heading: true

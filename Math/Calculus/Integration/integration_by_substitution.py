@@ -25,7 +25,7 @@ def _validate_callable(func: object, name: str) -> RealFunc:
     return func  # type: ignore[return-value]
 
 
-def _natural_log(x: float) -> float:
+def natural_log(x: float) -> float:
     """Compute ln(x) for x > 0 via range reduction and atanh series."""
     if x <= 0.0:
         raise ValueError("Logarithm argument must be strictly positive.")
@@ -220,7 +220,7 @@ def power_substitution_integral(
             raise ValueError(
                 "u(x) crosses or hits zero on [a, b], making 1/u singular."
             )
-        return _natural_log(abs(u_b)) - _natural_log(abs(u_a))
+        return natural_log(abs(u_b)) - natural_log(abs(u_a))
 
     if k_val < 0.0 and (
         u_a == 0.0 or u_b == 0.0 or (u_a < 0.0 < u_b) or (u_b < 0.0 < u_a)

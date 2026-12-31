@@ -70,7 +70,7 @@ the repository.
   - [x] `TrigIntegration.py`
   - [x] `definite_integral_area.py`
   - [x] `integration_by_substitution.py`
-  - [ ] `partial_fractions.py`
+  - [x] `partial_fractions.py`
   - [ ] `improper_integrals.py`
   - [ ] `integration_by_parts.tex`
 - [x] `Differential_Equations/`
