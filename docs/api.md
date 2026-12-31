@@ -58,6 +58,10 @@
     options:
       show_root_heading: true
 
+::: Math.Calculus.Integration.integration_by_substitution
+    options:
+      show_root_heading: true
+
 ::: Math.Calculus.Multivariable_Calculus
     options:
       show_root_heading: true
