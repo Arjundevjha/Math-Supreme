@@ -69,7 +69,7 @@ the repository.
   - [x] `NumIntegration.py`
   - [x] `TrigIntegration.py`
   - [x] `definite_integral_area.py`
-  - [ ] `integration_by_substitution.py`
+  - [x] `integration_by_substitution.py`
   - [ ] `partial_fractions.py`
   - [ ] `improper_integrals.py`
   - [ ] `integration_by_parts.tex`
