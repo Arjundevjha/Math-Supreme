@@ -1,3 +1,15 @@
+# Handoff Summary - Dec 31 & Jan 1 Calculus Integration Methods (`feat/roadmap-dec31-jan01-integration-methods`)
+
+## Executive Summary (2026-12-31 & 2027-01-01)
+- **Dec 31 — Calculus Integration by Substitution (`integration_by_substitution.py`)**:
+  - Implemented [`integration_by_substitution.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Math/Calculus/Integration/integration_by_substitution.py) (`substitute_definite_integral`, `linear_substitution_integral`, `power_substitution_integral`, `verify_substitution`) reusing `definite_integral` and `Math.utils.math_utils` with zero stdlib `math` imports.
+  - Added [`Tests/test_integration_by_substitution.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Tests/test_integration_by_substitution.py) and updated [`README.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/README.md) and [`docs/api.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/docs/api.md).
+- **Jan 1 — Calculus Partial Fractions (`partial_fractions.py`)**:
+  - Implemented [`partial_fractions.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Math/Calculus/Integration/partial_fractions.py) (`polynomial_long_division`, `decompose_distinct_linear`, `decompose_repeated_linear`, `integrate_partial_fractions`) reusing `gaussian_elimination`, `definite_integral_polynomial`, and `Math.utils.math_utils` with zero stdlib `math` imports.
+  - Added [`Tests/test_partial_fractions.py`](file:///Users/abc/Desktop/Projects/Math-Supreme/Tests/test_partial_fractions.py) and updated [`README.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/README.md) and [`docs/api.md`](file:///Users/abc/Desktop/Projects/Math-Supreme/docs/api.md).
+
+---
+
 # Handoff Summary - Dec 25 & Dec 28 Analytic Geometry Area/Collinearity & Definite Integral Area (`feat/roadmap-dec25-dec28-area-integration`)
 
 ## Executive Summary (2026-12-25 & 2026-12-28)
